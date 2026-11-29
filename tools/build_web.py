@@ -2,10 +2,10 @@
 import json,re,os,time
 # 화면에 보이는 버전: 1.01부터 배포할 때마다 0.01씩(deploy.sh가 ver.txt를 올림). 크게 바뀌면 2.00
 import os
-VER=open('/home/claude/firebase/ver.txt').read().strip() if os.path.exists('/home/claude/firebase/ver.txt') else '1.00'
-src=open('/home/claude/betting-omok/index.html').read()
+VER=open('c:/Coding/betting-omok-dev/firebase/ver.txt',encoding='utf-8').read().strip() if os.path.exists('c:/Coding/betting-omok-dev/firebase/ver.txt') else '1.00'
+src=open('c:/Coding/betting-omok-dev/betting-omok/index.html',encoding='utf-8').read()
 cfg={"apiKey":"AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck","authDomain":"betting-omok-5e0c2.firebaseapp.com","projectId":"betting-omok-5e0c2","storageBucket":"betting-omok-5e0c2.firebasestorage.app","messagingSenderId":"1058641815494","appId":"1:1058641815494:web:c32dccf8188df54b69b4c7"}
-adapter=open('/home/claude/firebase/fb-adapter.js').read()
+adapter=open('c:/Coding/betting-omok-dev/firebase/fb-adapter.js',encoding='utf-8').read()
 boot=("<script>window.BO_VER='"+VER+"';window.BO_FIREBASE_CONFIG="+json.dumps(cfg)+";"
  "(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>\n"
  "<script>"+adapter+"</script>\n")
@@ -29,15 +29,15 @@ head=(# 글꼴은 한 곳에서, 화면 그리기를 막지 않게(먼저 기본
 j=src.index('</head>');src=src[:j]+head+src[j:]
 i=src.index("<script>")
 out=src[:i]+boot+src[i:]
-inst=open('/home/claude/firebase/web-install.js').read()
+inst=open('c:/Coding/betting-omok-dev/firebase/web-install.js',encoding='utf-8').read()
 k=out.rindex('</body>');out=out[:k]+'<script>'+inst+'</script>\n'+out[k:]
-os.makedirs('/home/claude/web',exist_ok=True)
-open('/home/claude/web/index.html','w').write(out)
+os.makedirs('c:/Coding/betting-omok-dev/web',exist_ok=True)
+open('c:/Coding/betting-omok-dev/web/index.html','w',encoding='utf-8',newline='\n').write(out)
 man={"id":"./","name":"베팅 오목 V1.1","short_name":"베팅 오목 V1.1","description":"베팅 승자가 착수하는 2인 전략 오목","lang":"ko","start_url":"./","scope":"./","display":"standalone","background_color":"#0f1716","theme_color":"#0f1716",
  "screenshots":[{"src":"shots/s1.png","sizes":"1080x1920","type":"image/png","form_factor":"narrow","label":"홈"},{"src":"shots/s2.png","sizes":"1080x1920","type":"image/png","form_factor":"narrow","label":"베팅"},{"src":"shots/s3.png","sizes":"1080x1920","type":"image/png","form_factor":"narrow","label":"개봉"},{"src":"shots/s4.png","sizes":"1080x1920","type":"image/png","form_factor":"narrow","label":"결과"}],
  "categories":["games"],"related_applications":[{"platform":"webapp","url":"https://betting-omok.github.io/manifest.json"}],"icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icons/maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
-open('/home/claude/web/manifest.json','w').write(json.dumps(man,ensure_ascii=False,indent=1))
-json.dump({'v':VER},open('/home/claude/web/version.json','w'))
+open('c:/Coding/betting-omok-dev/web/manifest.json','w',encoding='utf-8',newline='\n').write(json.dumps(man,ensure_ascii=False,indent=1))
+json.dump({'v':VER},open('c:/Coding/betting-omok-dev/web/version.json','w',encoding='utf-8',newline='\n'))
 # 서비스 워커: 화면 파일은 '인터넷 먼저, 안 되면 저장해 둔 것' → 업데이트는 바로, 오프라인에서도 열림
 sw='''// 베팅 오목 서비스 워커 (버전 '''+VER+''')
 const C='bo-'''+VER+'''';
@@ -49,7 +49,7 @@ self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
  e.respondWith((e.request.mode==='navigate'?fetch(e.request.url,{cache:'no-cache',credentials:'same-origin'}):fetch(e.request)).then(r=>{if(r.ok&&(e.request.mode==='navigate'||/\\.(png|jpg|json|html)$/.test(u.pathname))){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return r})
   .catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||(e.request.mode==='navigate'&&!/privacy\\.html$/.test(u.pathname)?caches.match('index.html'):null)).then(r=>r||new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="margin:0;height:100vh;display:grid;place-items:center;background:#0f1716;color:#e9f0ee;font-family:sans-serif"><div style="text-align:center">인터넷에 연결되면 다시 열어 주세요<br><br><button onclick="location.reload()" style="font:inherit;padding:10px 18px;border-radius:12px;border:0;background:#009999;color:#fff">다시 시도</button></div></body>',{headers:{'Content-Type':'text/html; charset=utf-8'}}))))});
 '''
-open('/home/claude/web/sw.js','w').write(sw)
+open('c:/Coding/betting-omok-dev/web/sw.js','w',encoding='utf-8',newline='\n').write(sw)
 import shutil as _sh,os as _os
-if _os.path.isdir('/home/claude/betting-omok/sounds'):_sh.copytree('/home/claude/betting-omok/sounds','/home/claude/web/sounds',dirs_exist_ok=True)
+if _os.path.isdir('c:/Coding/betting-omok-dev/betting-omok/sounds'):_sh.copytree('c:/Coding/betting-omok-dev/betting-omok/sounds','c:/Coding/betting-omok-dev/web/sounds',dirs_exist_ok=True)
 print('built',len(out),'ver',VER)
